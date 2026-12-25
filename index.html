@@ -3,90 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f6f0">
-  <meta name="description" content="یادگیری رایگان زبان آلمانی از پایه، با معنی و راهنمای فارسی؛ سازگار با آیفون و قابل نصب روی صفحه اصلی.">
+  <meta name="theme-color" content="#5b21b6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="آلمانی‌یار">
+  <meta name="apple-mobile-web-app-title" content="DeutschTrainer">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png">
   <link rel="stylesheet" href="./styles.css">
-  <title>آلمانی‌یار | آلمانی را فارسی یاد بگیر</title>
+  <title>DeutschTrainer</title>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="آلمانی‌یار، صفحه اصلی">
-        <span class="brand-mark" aria-hidden="true">Aa</span>
-        <span><strong>آلمانی‌یار</strong><small>قدم‌به‌قدم تا آلمانی</small></span>
-      </a>
-      <button id="install-button" class="install-button" type="button" hidden>＋ نصب اپ</button>
-    </header>
-
-    <main>
-      <section id="home-view" class="view">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow">آلمانی، ساده و فارسی</span>
-            <h1>هر روز یک قدم<br>به آلمانی نزدیک‌تر.</h1>
-            <p>از واژه‌های کاربردی شروع کن، تلفظ را بشنو و با تمرین‌های کوتاه پیشرفتت را ببین.</p>
-            <button class="primary-button" type="button" data-go="learn">شروع یادگیری <span aria-hidden="true">←</span></button>
-          </div>
-          <div class="hero-art" aria-hidden="true"><span class="sun"></span><span class="german-card">Guten Tag!<small>روز بخیر!</small></span><span class="sparkle">✳</span></div>
-        </div>
-
-        <div class="section-heading"><div><span class="eyebrow">مسیر تو</span><h2>داشبورد یادگیری</h2></div><span class="level-pill">سطح A1</span></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon green">✓</span><div><strong id="learned-count">۰</strong><span>واژه یادگرفته‌شده</span></div></article>
-          <article class="stat-card"><span class="stat-icon yellow">✦</span><div><strong id="streak-count">۰</strong><span>پاسخ درست در تمرین</span></div></article>
-          <article class="stat-card"><span class="stat-icon pink">◷</span><div><strong>۵ دقیقه</strong><span>پیشنهاد تمرین روزانه</span></div></article>
-        </div>
-        <div class="section-heading section-heading-spaced"><div><span class="eyebrow">از اینجا شروع کن</span><h2>درس‌های پایه</h2></div><button class="text-button" type="button" data-go="learn">همه درس‌ها ←</button></div>
-        <div id="home-lessons" class="lesson-grid"></div>
-      </section>
-
-      <section id="learn-view" class="view" hidden>
-        <div class="page-intro"><span class="eyebrow">واژه‌نامه‌ی کوچک تو</span><h1>یادگیری واژه‌ها</h1><p>واژه‌ها را بخوان، تلفظ آلمانی را بشنو و هرکدام را که یاد گرفتی علامت بزن.</p></div>
-        <div class="toolbar">
-          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="جست‌وجوی واژه یا معنی..." aria-label="جست‌وجوی واژه یا معنی"></label>
-          <label class="select-wrap"><span class="sr-only">انتخاب درس</span><select id="category-filter" aria-label="فیلتر درس"><option value="all">همه‌ی درس‌ها</option></select></label>
-        </div>
-        <div id="word-list" class="word-list"></div>
-        <p id="empty-state" class="empty-state" hidden>واژه‌ای پیدا نشد؛ عبارت دیگری را جست‌وجو کن.</p>
-      </section>
-
-      <section id="practice-view" class="view" hidden>
-        <div class="page-intro"><span class="eyebrow">یادگیری با یادآوری</span><h1>تمرین کوتاه</h1><p>معنی درست واژه‌ی آلمانی را انتخاب کن. هر بار می‌توانی یک سؤال تازه بگیری.</p></div>
-        <article class="quiz-card">
-          <div class="quiz-topline"><span class="level-pill">تمرین واژگان · A1</span><span id="quiz-round" class="round-label">سؤال ۱</span></div>
-          <div class="question-block"><span class="question-hint">معنی این واژه چیست؟</span><h2 id="quiz-word" lang="de">Guten Morgen</h2><button id="speak-quiz" class="sound-button" type="button" aria-label="شنیدن تلفظ واژه">🔊 <span>شنیدن تلفظ</span></button></div>
-          <div id="quiz-options" class="quiz-options"></div>
-          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
-          <button id="next-question" class="primary-button next-button" type="button">سؤال بعدی <span aria-hidden="true">←</span></button>
-        </article>
-        <aside class="tip-card"><span class="tip-icon">✦</span><p><strong>نکته:</strong> با صدای بلند تکرار کن؛ شنیدن و گفتن هم‌زمان به ماندگاری واژه‌ها کمک می‌کند.</p></aside>
-      </section>
-
-      <section id="about-view" class="view" hidden>
-        <div class="page-intro"><span class="eyebrow">درباره‌ی آلمانی‌یار</span><h1>یادگیری باید در دسترس باشد.</h1><p>این وب‌اپ رایگان و متن‌باز است؛ بدون حساب کاربری کار می‌کند و پیشرفتت را فقط روی همین دستگاه نگه می‌دارد.</p></div>
-        <div class="about-grid">
-          <article class="about-card"><span class="about-icon">📚</span><h2>شروع از پایه</h2><p>درس‌های کوتاه سطح A1 با واژه‌ها و عبارت‌های روزمره‌ی آلمانی و معنی فارسی.</p></article>
-          <article class="about-card"><span class="about-icon">🔊</span><h2>تلفظ شنیداری</h2><p>برای شنیدن واژه‌ها از قابلیت گفتار دستگاهت استفاده می‌شود؛ وجود صدای آلمانی به تنظیمات دستگاه بستگی دارد.</p></article>
-          <article class="about-card"><span class="about-icon">📱</span><h2>قابل نصب روی iPhone</h2><p>در Safari بازش کن، دکمه‌ی اشتراک‌گذاری را بزن و «افزودن به صفحه‌ی اصلی» را انتخاب کن.</p></article>
-          <article class="about-card"><span class="about-icon">🌱</span><h2>رایگان و خصوصی</h2><p>برای استفاده نیازی به ثبت‌نام نیست. برای پاک‌کردن پیشرفت، داده‌های سایت را از تنظیمات Safari حذف کن.</p></article>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="ناوبری اصلی">
-      <button class="nav-item active" type="button" data-view="home"><span aria-hidden="true">⌂</span><small>خانه</small></button>
-      <button class="nav-item" type="button" data-view="learn"><span aria-hidden="true">▤</span><small>یادگیری</small></button>
-      <button class="nav-item" type="button" data-view="practice"><span aria-hidden="true">✳</span><small>تمرین</small></button>
-      <button class="nav-item" type="button" data-view="about"><span aria-hidden="true">◎</span><small>بیشتر</small></button>
-    </nav>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  </div>
-  <script src="./app.js" defer></script>
+  <div id="app"></div>
+  <nav id="tabbar" class="tabbar" aria-label="ناوبری اصلی"></nav>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
