@@ -1,0 +1,13 @@
+{
+  "name": "آلمانی‌یار | آموزش آلمانی به فارسی",
+  "short_name": "آلمانی‌یار",
+  "description": "یادگیری رایگان زبان آلمانی از پایه با معنی فارسی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f0",
+  "theme_color": "#f5f6f0",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
